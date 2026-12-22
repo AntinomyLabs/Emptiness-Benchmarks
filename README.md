@@ -1,0 +1,76 @@
+# Emptiness: benchmark data
+
+The numbers behind our report, [Emptiness: a coding agent with one tool](https://antinomylabs.com/research/emptiness-technical-report). [Emptiness](https://github.com/AntinomyLabs/Emptiness) is a small coding agent that gives the model only `bash`. Here is what each of our full benchmark runs did, try by try and request by request, for Emptiness and for Claude Code with the same models.
+
+The tasks are not ours. They are the 25 command-line tasks of the [FrontierHarness Arena](https://arena.frontierharness.org/) (`frontier-harness-eval/frontier-harness-eval-lite`), which come from Terminal-Bench. The runs are ours, and the Arena has not checked them.
+
+## Results
+
+Averages for one try at a task:
+
+| Run | Passed | Requests | Tokens sent | From the cache | Tokens written | Cost | Minutes, agent | Minutes, whole trial |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `emptiness-opus-5.6` | 22 of 23 | 4.5 | 38,818 | 71% | 3,808 | $0.1375 | 1.5 | 1.9 |
+| `claude-code-opus-5.6` | 20 of 23 | 4.4 | 109,585 | 88% | 3,407 | $0.1533 | 1.7 | 3.0 |
+| `emptiness-1214-gateway` | 93 of 100 | 14.9 | 433,202 | 82% | 20,387 | $0.0249 | 4.6 | 5.1 |
+| `claude-code-1214-gateway` | 88 of 100 | 16.4 | 622,342 | 83% | 19,198 | $0.0285 | 3.1 | 4.2 |
+| `emptiness-1214-direct` | 92 of 100 | 15.5 | 495,166 | 97% | 21,450 | $0.0165 | 4.2 | 5.0 |
+| `emptiness-1017-gateway` | 88 of 100 | 28.0 | 1,359,290 | 93% | 40,275 | $0.0841 | 6.9 | 7.4 |
+| `emptiness-1017-gateway-2` | 87 of 100 | 26.3 | 1,210,883 | 93% | 38,330 | $0.0787 | 6.9 | 7.4 |
+
+1017 and 1214 are versions of DeepSeek V4.1 Flash.
+
+What the comparison with Claude Code shows, and what it does not:
+
+- **Tokens sent:** Emptiness sent 65% fewer with Claude Opus 5.6, and fewer on each of the 23 tasks. With DeepSeek it sent 30% fewer, and fewer on 22 of 25 tasks.
+- **Tasks passed:** Emptiness passed more with both models, but the gaps are small enough to be chance.
+- **Cost:** 10% and 13% lower. That could be chance too.
+- **Time:** Claude Code was faster with DeepSeek.
+
+`python3 summarize.py` works all of this out from the tables, with intervals. It needs nothing but Python.
+
+## The data
+
+| File | One row for each |
+| --- | --- |
+| [`data/runs.csv`](data/runs.csv) | run: harness and version, model, provider, effort, tries at each task |
+| [`data/trials.csv`](data/trials.csv) | try at a task (548): passed or not, requests, tokens, minutes |
+| [`data/requests.csv`](data/requests.csv) | request to a model (10,331): tokens sent, from the cache, written to the cache, and written by the model |
+| [`data/prices.csv`](data/prices.csv) | model: dollars for a million tokens, as used for the costs above |
+
+- `sent` is everything that went to the model, including what came from the cache (`cached`) and what was put into it (`cache_write_5m`, `cache_write_1h`).
+- `minutes_agent` is the agent's own time. `minutes_total` adds setting up the container and checking the result.
+- `error` is how [Harbor](https://docs.harborframework.com) names a try that did not end by itself. Such a try counts like any other.
+- The version of Emptiness in `runs.csv` is a commit of its repository.
+- DeepSeek is counted at its off-peak prices, whichever way the requests went, and Claude at Anthropic's list prices.
+
+## Worth knowing
+
+- **Declined tasks.** Anthropic's safety classifiers declined two tasks for Claude Opus 5.6: `vulnerable-secret` and `dna-insert`. Emptiness then handed them to older Claude models, which passed one of the two. They are marked `declined` in `trials.csv` and left out of the results. With them it is 23 of 25. Claude Code was not given these two.
+- **Two runs with 1017.** The report uses the first. We had settled before it began that it would count. In the second, five tries ended at once on an error that a bug in Emptiness caused.
+- **Emptiness changed between the runs.** Above all, up to version `b5ab380` it ran only the last command when the model asked for several at once.
+- **The runs were made at different times,** and the speed of the servers varied, so compare minutes with care. `emptiness-1214-direct` ran in Docker on a Mac, the others on a Linux machine in the cloud with 4 processors and 8 GB of memory.
+- **What is missing.** The transcripts are not here, because they contain worked solutions to the tasks. Also left out are single tries made to test the setup, and reruns of only the hard tasks, made to look for faults and stopped early.
+
+## Doing it again
+
+Harbor 0.30.0 runs the tasks in Docker. For Claude Code, from this folder:
+
+```shell
+export ANTHROPIC_API_KEY=...
+curl -O https://raw.githubusercontent.com/AntinomyLabs/Emptiness/main/scripts/arena_rules.md.j2
+PYTHONPATH=harness uvx --python 3.12 --from harbor==0.30.0 harbor run -a claude_code_control:Control \
+    --ak version=2.1.354 --ak max_budget_usd=3 --ak prompt_template_path=arena_rules.md.j2 \
+    -m claude-opus-5-6 --effort high -k 1 -n 2 -d frontier-harness-eval/frontier-harness-eval-lite \
+    -x '*/vulnerable-secret' -x '*/dna-insert'
+```
+
+[`harness/claude_code_control.py`](harness/claude_code_control.py) is Harbor's own Claude Code with two settings that Emptiness has as well: replies may be up to 128,000 tokens long, and the requests of one task go to the same server of the gateway.
+
+For DeepSeek, set `ANTHROPIC_BASE_URL=https://ai-gateway.vercel.sh` and `ANTHROPIC_AUTH_TOKEN`, and use `-m deepseek/deepseek-v4.1-flash-1214 --skip-model-parsing-and-provider-mapping --effort max -k 4` with version 2.1.308, without the budget and the two `-x`.
+
+For Emptiness, see [`scripts/harbor_agent.py`](https://github.com/AntinomyLabs/Emptiness/blob/main/scripts/harbor_agent.py) in its repository.
+
+## License
+
+[MIT](LICENSE)

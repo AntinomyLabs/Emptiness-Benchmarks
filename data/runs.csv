@@ -1,0 +1,8 @@
+run,harness,harness_version,model,provider,effort,tries_per_task,computer,in_report
+emptiness-opus-5.6,Emptiness,9f8186f,claude-opus-5-6,Anthropic,high,1,cloud,yes
+claude-code-opus-5.6,Claude Code,2.1.354,claude-opus-5-6,Anthropic,high,1,cloud,yes
+emptiness-1214-gateway,Emptiness,f6f8c7a,deepseek-v4.1-flash-1214,Vercel AI Gateway,max,4,cloud,yes
+claude-code-1214-gateway,Claude Code,2.1.308,deepseek-v4.1-flash-1214,Vercel AI Gateway,max,4,cloud,yes
+emptiness-1214-direct,Emptiness,ee9f735,deepseek-flash,DeepSeek,max,4,mac,yes
+emptiness-1017-gateway,Emptiness,dca47e3,deepseek-v4.1-flash-1017,Vercel AI Gateway,max,4,cloud,yes
+emptiness-1017-gateway-2,Emptiness,b5ab380,deepseek-v4.1-flash-1017,Vercel AI Gateway,max,4,cloud,no
