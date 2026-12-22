@@ -1,0 +1,70 @@
+{
+    "schema_version": 1,
+    "id": "016b7847-c61b-45e2-9304-00477ff4ea55",
+    "started_at": "2026-12-22T16:10:17.321324",
+    "updated_at": "2026-12-22T18:21:32.334690",
+    "finished_at": "2026-12-22T18:21:32.334690",
+    "n_total_trials": 25,
+    "stats": {
+        "n_completed_trials": 25,
+        "n_errored_trials": 1,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "codex__deepseek/deepseek-v4.1-flash-1214__frontier-harness-eval/frontier-harness-eval-lite": {
+                "n_trials": 25,
+                "n_errors": 1,
+                "metrics": [
+                    {
+                        "mean": 0.92
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "fix-code-vulnerability__tkXkFuu",
+                            "prove-plus-comm__bZkDY7H",
+                            "sparql-university__j36HxNH",
+                            "hf-model-inference__hYpV2XB",
+                            "portfolio-optimization__CdE7NgP",
+                            "dna-insert__re8G8fF",
+                            "sqlite-db-truncate__jPokDvv",
+                            "constraints-scheduling__b7tbgz3",
+                            "sqlite-with-gcov__oedzvfL",
+                            "rstan-to-pystan__xRYiyAM",
+                            "log-summary-date-ranges__3T7AcU4",
+                            "pytorch-model-cli__9hprJTn",
+                            "video-processing__6qHrQfz",
+                            "nginx-request-logging__mPHp7fw",
+                            "caffe-cifar-10__soAw8y8",
+                            "vulnerable-secret__FRoN5By",
+                            "model-extraction-relu-logits__oZbbaAk",
+                            "pypi-server__F99dx99",
+                            "chess-best-move__rc3PY6q",
+                            "fix-git__dMxCrKD",
+                            "tune-mjcf__RziTWae",
+                            "code-from-image__Pu86cUc",
+                            "polyglot-c-py__9fgyUMs"
+                        ],
+                        "0.0": [
+                            "kv-store-grpc__oUDJZya",
+                            "large-scale-text-editing__g4t66Z7"
+                        ]
+                    }
+                },
+                "exception_stats": {
+                    "AgentTimeoutError": [
+                        "large-scale-text-editing__g4t66Z7"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": 60685115,
+        "n_cache_tokens": 57545088,
+        "n_output_tokens": 1024666,
+        "cost_usd": null
+    }
+}

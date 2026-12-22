@@ -46,8 +46,8 @@ def table(runs):
               f" | {mean(rows, 'minutes_agent'):.1f} | {mean(rows, 'minutes_total'):.1f} |")
 
 
-def compare(name, theirs, ours):
-    """Emptiness divided by Claude Code. The interval comes from drawing the tasks again, 20,000 times."""
+def compare(name, harness, theirs, ours):
+    """Emptiness divided by the other harness. The interval comes from drawing the tasks again, 20,000 times."""
     sides = []
     for rows in (theirs, ours):
         tasks = defaultdict(list)
@@ -57,7 +57,7 @@ def compare(name, theirs, ours):
         sides.append(tasks)
     names = sorted(sides[0])
     assert names == sorted(sides[1])
-    print(f"\n{name}, Emptiness to Claude Code on {len(names)} tasks:")
+    print(f"\n{name}, Emptiness to {harness} on {len(names)} tasks:")
     for key in ("sent", "cost", "written", "minutes_agent"):
         a, b = ({task: mean(side[task], key) for task in names} for side in sides)
         draw = random.Random(1)
@@ -68,5 +68,6 @@ def compare(name, theirs, ours):
 
 runs = load()
 table(runs)
-compare("Claude Opus 5.6", runs["claude-code-opus-5.6"], runs["emptiness-opus-5.6"])
-compare("DeepSeek V4.1 Flash 1214", runs["claude-code-1214-gateway"], runs["emptiness-1214-gateway"])
+compare("Claude Opus 5.6", "Claude Code", runs["claude-code-opus-5.6"], runs["emptiness-opus-5.6"])
+compare("DeepSeek V4.1 Flash 1214", "Claude Code", runs["claude-code-1214-gateway"], runs["emptiness-1214-gateway"])
+compare("DeepSeek V4.1 Flash 1214", "Codex", runs["codex-1214-gateway"], runs["emptiness-1214-gateway"])

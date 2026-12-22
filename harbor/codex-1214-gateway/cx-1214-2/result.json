@@ -1,0 +1,66 @@
+{
+    "schema_version": 1,
+    "id": "61bb45e2-a978-42d3-b1df-523b0a2fbaaf",
+    "started_at": "2026-12-22T12:18:37.753444",
+    "updated_at": "2026-12-22T18:21:10.736567",
+    "finished_at": "2026-12-22T18:21:10.736567",
+    "n_total_trials": 25,
+    "stats": {
+        "n_completed_trials": 25,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "codex__deepseek/deepseek-v4.1-flash-1214__frontier-harness-eval/frontier-harness-eval-lite": {
+                "n_trials": 25,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.92
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "sqlite-with-gcov__Ryg7LGT",
+                            "fix-git__dfdJnUE",
+                            "prove-plus-comm__NgUsPsz",
+                            "sqlite-db-truncate__fKuSecj",
+                            "chess-best-move__yoEyV72",
+                            "dna-insert__3p8yDGZ",
+                            "rstan-to-pystan__gnHQwxJ",
+                            "model-extraction-relu-logits__RKwcubc",
+                            "code-from-image__9mDQVxw",
+                            "kv-store-grpc__qaTxZ9p",
+                            "large-scale-text-editing__XfJnDRr",
+                            "video-processing__M2Xc5aV",
+                            "hf-model-inference__4m8xdPw",
+                            "caffe-cifar-10__ozBcEsa",
+                            "tune-mjcf__Ey5aWeq",
+                            "sparql-university__yiTG3F3",
+                            "portfolio-optimization__MkaGtAX",
+                            "fix-code-vulnerability__WCAp4hW",
+                            "log-summary-date-ranges__yRZVyXE",
+                            "vulnerable-secret__K4fAWwQ",
+                            "nginx-request-logging__nMjKLqX",
+                            "polyglot-c-py__9fHLmjE",
+                            "constraints-scheduling__nfpgApk"
+                        ],
+                        "0.0": [
+                            "pypi-server__gDT9UYt",
+                            "pytorch-model-cli__yUj2Acs"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 64995141,
+        "n_cache_tokens": 62701438,
+        "n_output_tokens": 1135900,
+        "cost_usd": null
+    }
+}
