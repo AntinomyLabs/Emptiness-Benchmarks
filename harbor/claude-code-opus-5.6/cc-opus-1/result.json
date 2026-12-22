@@ -1,0 +1,64 @@
+{
+    "schema_version": 1,
+    "id": "39d08716-de73-4c6a-bd4a-54edcccd1aaf",
+    "started_at": "2026-12-22T05:39:10.620848",
+    "updated_at": "2026-12-22T06:13:50.900457",
+    "finished_at": "2026-12-22T06:13:50.900457",
+    "n_total_trials": 23,
+    "stats": {
+        "n_completed_trials": 23,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "claude-code__claude-opus-5-6__frontier-harness-eval/frontier-harness-eval-lite": {
+                "n_trials": 23,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.8695652173913043
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "kv-store-grpc__3cG4m9x",
+                            "pypi-server__HNuCGid",
+                            "log-summary-date-ranges__CQERZwB",
+                            "model-extraction-relu-logits__3sfRNdJ",
+                            "caffe-cifar-10__8pPnKB8",
+                            "nginx-request-logging__YRw9UzJ",
+                            "hf-model-inference__WYazUQt",
+                            "rstan-to-pystan__TrCnvM8",
+                            "sqlite-db-truncate__SjZv9yG",
+                            "polyglot-c-py__Cy6HUCC",
+                            "large-scale-text-editing__SUPjKuB",
+                            "chess-best-move__tyj822T",
+                            "prove-plus-comm__ZfjVkFn",
+                            "sqlite-with-gcov__cagRDx2",
+                            "code-from-image__6Uo3Y3y",
+                            "fix-git__N592Vd9",
+                            "constraints-scheduling__EEb9RfB",
+                            "tune-mjcf__GYazH8Q",
+                            "fix-code-vulnerability__Magho6h",
+                            "portfolio-optimization__i6AEqLm"
+                        ],
+                        "0.0": [
+                            "video-processing__o9wuT4T",
+                            "pytorch-model-cli__ts4xueL",
+                            "sparql-university__s4idKzX"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 2520454,
+        "n_cache_tokens": 2217465,
+        "n_output_tokens": 78372,
+        "cost_usd": 3.5256740000000004
+    }
+}

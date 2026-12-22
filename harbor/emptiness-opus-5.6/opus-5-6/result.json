@@ -1,0 +1,70 @@
+{
+    "schema_version": 1,
+    "id": "f7b6453d-12f3-4024-be77-f63296d08380",
+    "started_at": "2026-12-21T22:31:02.186704",
+    "updated_at": "2026-12-21T22:57:05.002877",
+    "finished_at": "2026-12-21T22:57:05.002877",
+    "n_total_trials": 25,
+    "stats": {
+        "n_completed_trials": 25,
+        "n_errored_trials": 1,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "emptiness__claude-opus-5-6__frontier-harness-eval/frontier-harness-eval-lite": {
+                "n_trials": 25,
+                "n_errors": 1,
+                "metrics": [
+                    {
+                        "mean": 0.92
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "kv-store-grpc__cpGAEao",
+                            "pypi-server__EjT7UTM",
+                            "log-summary-date-ranges__G2JrEjt",
+                            "model-extraction-relu-logits__3DTo9ua",
+                            "caffe-cifar-10__8tLEdqo",
+                            "nginx-request-logging__tjWif5t",
+                            "dna-insert__atsBfUm",
+                            "video-processing__CRiW2hn",
+                            "hf-model-inference__mGwrdKu",
+                            "rstan-to-pystan__DLBJkBL",
+                            "sqlite-db-truncate__kJE2MGR",
+                            "polyglot-c-py__5aLteJC",
+                            "large-scale-text-editing__tiaPEDk",
+                            "chess-best-move__CYr96xp",
+                            "prove-plus-comm__hyvgbgk",
+                            "sqlite-with-gcov__eUiK3Ws",
+                            "sparql-university__hTJwmSE",
+                            "code-from-image__VfhNY2n",
+                            "fix-git__4xHAyDq",
+                            "constraints-scheduling__pTy8rCp",
+                            "tune-mjcf__6P3eyNX",
+                            "fix-code-vulnerability__k2QMrbQ",
+                            "portfolio-optimization__orXYZhQ"
+                        ],
+                        "0.0": [
+                            "vulnerable-secret__FXXU5fw",
+                            "pytorch-model-cli__BEBUXva"
+                        ]
+                    }
+                },
+                "exception_stats": {
+                    "NonZeroAgentExitCodeError": [
+                        "vulnerable-secret__FXXU5fw"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": 1182617,
+        "n_cache_tokens": 874701,
+        "n_output_tokens": 118262,
+        "cost_usd": 4.3394814
+    }
+}

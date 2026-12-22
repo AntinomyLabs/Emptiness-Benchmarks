@@ -1,0 +1,66 @@
+{
+    "schema_version": 1,
+    "id": "e43ac8d3-bb46-4428-9365-bcf270279abf",
+    "started_at": "2026-12-21T23:27:46.372548",
+    "updated_at": "2026-12-22T00:22:10.764161",
+    "finished_at": "2026-12-22T00:22:10.764161",
+    "n_total_trials": 25,
+    "stats": {
+        "n_completed_trials": 25,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "claude-code__deepseek/deepseek-v4.1-flash-1214__frontier-harness-eval/frontier-harness-eval-lite": {
+                "n_trials": 25,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.88
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "kv-store-grpc__3jj9vp8",
+                            "pypi-server__vmxQM2T",
+                            "log-summary-date-ranges__67y9Q49",
+                            "model-extraction-relu-logits__bh9WXZG",
+                            "caffe-cifar-10__zdP6okA",
+                            "vulnerable-secret__eJq3bhC",
+                            "nginx-request-logging__daPwuDR",
+                            "hf-model-inference__yH6fmYD",
+                            "rstan-to-pystan__jr9BJSd",
+                            "sqlite-db-truncate__zvQi4yy",
+                            "polyglot-c-py__Gq5YM3o",
+                            "large-scale-text-editing__edtMUgs",
+                            "chess-best-move__8Q9jRco",
+                            "prove-plus-comm__FTVtmh4",
+                            "sqlite-with-gcov__3ivtjZr",
+                            "sparql-university__JDCXvxb",
+                            "code-from-image__HQHQRWP",
+                            "fix-git__PcboXWv",
+                            "constraints-scheduling__7eWdWj4",
+                            "tune-mjcf__57zYJEd",
+                            "fix-code-vulnerability__Fqt2jJy",
+                            "portfolio-optimization__joUwYNv"
+                        ],
+                        "0.0": [
+                            "dna-insert__9tUGVgD",
+                            "video-processing__H8jE3Wu",
+                            "pytorch-model-cli__v2sd2a9"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 16683151,
+        "n_cache_tokens": 13953782,
+        "n_output_tokens": 486337,
+        "cost_usd": null
+    }
+}

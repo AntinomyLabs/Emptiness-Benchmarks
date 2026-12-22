@@ -1,0 +1,66 @@
+{
+    "schema_version": 1,
+    "id": "0a58b182-881d-40b5-829a-28a00f660c11",
+    "started_at": "2026-12-22T00:22:18.408957",
+    "updated_at": "2026-12-22T01:08:15.480755",
+    "finished_at": "2026-12-22T01:08:15.480755",
+    "n_total_trials": 25,
+    "stats": {
+        "n_completed_trials": 25,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "claude-code__deepseek/deepseek-v4.1-flash-1214__frontier-harness-eval/frontier-harness-eval-lite": {
+                "n_trials": 25,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.92
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "kv-store-grpc__fjTcPLh",
+                            "pypi-server__aCT2W6j",
+                            "log-summary-date-ranges__Q6Q8h8K",
+                            "model-extraction-relu-logits__oYdpd63",
+                            "caffe-cifar-10__9twRQVx",
+                            "vulnerable-secret__vkeQqm6",
+                            "dna-insert__vkG7xHu",
+                            "video-processing__2HZ2EHn",
+                            "hf-model-inference__c3RM3ib",
+                            "rstan-to-pystan__kwaX8GU",
+                            "sqlite-db-truncate__ffzN33h",
+                            "polyglot-c-py__JxzWMwT",
+                            "large-scale-text-editing__qYrkeyx",
+                            "chess-best-move__D5uTp9H",
+                            "prove-plus-comm__7syeEg2",
+                            "sqlite-with-gcov__ZR3odza",
+                            "sparql-university__2icnkwM",
+                            "code-from-image__us3CHvW",
+                            "fix-git__x2S7mmC",
+                            "constraints-scheduling__DzLSvaX",
+                            "tune-mjcf__HxyhTie",
+                            "fix-code-vulnerability__abuBUg6",
+                            "portfolio-optimization__Vs5eMGV"
+                        ],
+                        "0.0": [
+                            "nginx-request-logging__fXdDB7p",
+                            "pytorch-model-cli__2jXUshz"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 10040012,
+        "n_cache_tokens": 7708288,
+        "n_output_tokens": 395690,
+        "cost_usd": null
+    }
+}

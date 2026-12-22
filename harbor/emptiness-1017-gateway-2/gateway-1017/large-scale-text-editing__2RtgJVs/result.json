@@ -1,0 +1,144 @@
+{
+    "schema_version": 1,
+    "id": "5dd5e7bf-0ea0-4f57-a469-abd91dab2d8a",
+    "task_name": "terminal-bench/large-scale-text-editing",
+    "trial_name": "large-scale-text-editing__2RtgJVs",
+    "trial_uri": "file://~/gateway/jobs-b5ab380/gateway-1017/large-scale-text-editing__2RtgJVs",
+    "task_id": {
+        "org": "terminal-bench",
+        "name": "large-scale-text-editing",
+        "ref": "sha256:1f1cddc3df15e452fe2d3c6928f6b1e5b5330a7ae67cab373a0d089ea7d334a2"
+    },
+    "source": "frontier-harness-eval/frontier-harness-eval-lite",
+    "task_checksum": "e2851ab29f9dc799ae4ba2ad8f7495ccd1625476a3954dde8cec09771e41208a",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "terminal-bench/large-scale-text-editing",
+            "ref": "sha256:1f1cddc3df15e452fe2d3c6928f6b1e5b5330a7ae67cab373a0d089ea7d334a2",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "frontier-harness-eval/frontier-harness-eval-lite"
+        },
+        "trial_name": "large-scale-text-editing__2RtgJVs",
+        "trials_dir": "jobs-b5ab380/gateway-1017",
+        "install_only": false,
+        "atif_versions": null,
+        "atif_allow_major_conversion": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harbor_agent:Emptiness",
+            "import_path": null,
+            "model_name": "deepseek/deepseek-v4.1-flash-1017",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "prompt_template_path": "scripts/arena_rules.md.j2",
+                "reasoning_effort": "max"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "a3ecbc17-0a68-427b-bd31-d21dd37f36e8",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "emptiness",
+        "version": "0.1.0+b5ab380",
+        "model_info": {
+            "name": "deepseek-v4.1-flash-1017",
+            "provider": "deepseek"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 924347,
+        "n_cache_tokens": 833530,
+        "n_output_tokens": 59664,
+        "cost_usd": 0.10467660999999999,
+        "model_usage": {
+            "deepseek/deepseek-v4.1-flash-1017": {
+                "n_input_tokens": 924347,
+                "n_cache_tokens": 833530,
+                "n_output_tokens": 59664,
+                "cost_usd": 0.10467660999999999
+            }
+        },
+        "rollout_details": null,
+        "metadata": {
+            "rounds": 31
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-21T07:25:31.103382Z",
+    "finished_at": "2026-12-21T07:40:46.563479Z",
+    "environment_setup": {
+        "started_at": "2026-12-21T07:25:31.106765Z",
+        "finished_at": "2026-12-21T07:25:32.016157Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-21T07:25:32.016184Z",
+        "finished_at": "2026-12-21T07:25:32.336700Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-21T07:25:32.336795Z",
+        "finished_at": "2026-12-21T07:40:21.759690Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-21T07:40:21.955241Z",
+        "finished_at": "2026-12-21T07:40:36.076160Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

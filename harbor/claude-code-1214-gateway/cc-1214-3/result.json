@@ -1,0 +1,66 @@
+{
+    "schema_version": 1,
+    "id": "17adb73e-5479-4ecd-92dd-b683ca53b7d6",
+    "started_at": "2026-12-22T01:08:29.613221",
+    "updated_at": "2026-12-22T02:02:24.504758",
+    "finished_at": "2026-12-22T02:02:24.504758",
+    "n_total_trials": 25,
+    "stats": {
+        "n_completed_trials": 25,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "claude-code__deepseek/deepseek-v4.1-flash-1214__frontier-harness-eval/frontier-harness-eval-lite": {
+                "n_trials": 25,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.84
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "kv-store-grpc__5kTAnAd",
+                            "pypi-server__yNJKdkZ",
+                            "log-summary-date-ranges__dhDn4FT",
+                            "caffe-cifar-10__vPyDjxU",
+                            "vulnerable-secret__eu83cof",
+                            "nginx-request-logging__W9Nmfrp",
+                            "hf-model-inference__5NGbp58",
+                            "rstan-to-pystan__4nXfYsT",
+                            "sqlite-db-truncate__gNXXhUB",
+                            "polyglot-c-py__yqF6hyB",
+                            "large-scale-text-editing__6ncQ92m",
+                            "chess-best-move__ikNyBee",
+                            "prove-plus-comm__fBgtQnu",
+                            "sqlite-with-gcov__NCGcrRs",
+                            "sparql-university__PExBciU",
+                            "code-from-image__oDEns8e",
+                            "fix-git__HSAe2Ps",
+                            "constraints-scheduling__tAopDK9",
+                            "tune-mjcf__748XX98",
+                            "fix-code-vulnerability__a8w3Bkg",
+                            "portfolio-optimization__BRZSkie"
+                        ],
+                        "0.0": [
+                            "model-extraction-relu-logits__EsyMkuy",
+                            "dna-insert__QUDBepq",
+                            "video-processing__58nKDcv",
+                            "pytorch-model-cli__otncRQX"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 15779147,
+        "n_cache_tokens": 13402880,
+        "n_output_tokens": 472355,
+        "cost_usd": null
+    }
+}

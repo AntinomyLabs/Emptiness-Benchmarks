@@ -40,17 +40,36 @@ What the comparison with Claude Code shows, and what it does not:
 
 - `sent` is everything that went to the model, including what came from the cache (`cached`) and what was put into it (`cache_write_5m`, `cache_write_1h`).
 - `minutes_agent` is the agent's own time. `minutes_total` adds setting up the container and checking the result.
-- `error` is how [Harbor](https://docs.harborframework.com) names a try that did not end by itself. Such a try counts like any other.
+- `error` is how Harbor names a try that did not end by itself. Such a try counts like any other.
 - The version of Emptiness in `runs.csv` is a commit of its repository.
 - DeepSeek is counted at its off-peak prices, whichever way the requests went, and Claude at Anthropic's list prices.
+
+## The records of Harbor
+
+[`harbor/`](harbor) has what [Harbor](https://docs.harborframework.com), the program that ran the tasks, wrote down about each run and each try:
+
+| File | What it says |
+| --- | --- |
+| `config.json` | how the run was started: tasks, agent, model, effort, time limits |
+| `lock.json` | the exact version of Harbor and the digest of each task |
+| `result.json` | the grade, the tokens, when each step began and ended, and the error if there was one |
+
+They show that the tasks were the same in all seven runs, down to the checksum, with Harbor's normal time limits and no automatic retries. The folders are laid out as Harbor makes them, so its viewer opens them:
+
+```shell
+uvx --python 3.12 --from harbor==0.30.0 harbor view harbor/claude-code-opus-5.6
+```
+
+We changed two things in them: our home folder is written `~`, and in five error messages the text of the task is replaced by `[the task]`. The costs in these files are those that each agent worked out itself, some at other prices than in `prices.csv`.
 
 ## Worth knowing
 
 - **Declined tasks.** Anthropic's safety classifiers declined two tasks for Claude Opus 5.6: `vulnerable-secret` and `dna-insert`. Emptiness then handed them to older Claude models, which passed one of the two. They are marked `declined` in `trials.csv` and left out of the results. With them it is 23 of 25. Claude Code was not given these two.
 - **Two runs with 1017.** The report uses the first. We had settled before it began that it would count. In the second, five tries ended at once on an error that a bug in Emptiness caused.
 - **Emptiness changed between the runs.** Above all, up to version `b5ab380` it ran only the last command when the model asked for several at once.
-- **The runs were made at different times,** and the speed of the servers varied, so compare minutes with care. `emptiness-1214-direct` ran in Docker on a Mac, the others on a Linux machine in the cloud with 4 processors and 8 GB of memory.
-- **What is missing.** The transcripts are not here, because they contain worked solutions to the tasks. Also left out are single tries made to test the setup, and reruns of only the hard tasks, made to look for faults and stopped early.
+- **The runs were made at different times,** and the speed of the servers varied, so compare minutes with care. `emptiness-1214-direct` ran in Docker on a Mac, three tasks at a time, the others on a Linux machine in the cloud with 4 processors and 8 GB of memory, two at a time.
+- **One run was paused.** `emptiness-1214-gateway` was stopped once and went on later. Tries that had no grade yet began again.
+- **What is missing.** The transcripts and the output of the tests are not here, because they contain worked solutions to the tasks. Also left out are single tries made to test the setup, and reruns of only the hard tasks, made to look for faults and stopped early.
 
 ## Doing it again
 

@@ -1,0 +1,146 @@
+{
+    "schema_version": 1,
+    "id": "51e8e993-b6c7-42dd-b364-31f842c39dfe",
+    "task_name": "terminal-bench/sparql-university",
+    "trial_name": "sparql-university__s4idKzX",
+    "trial_uri": "file://~/control/jobs/cc-opus-1/sparql-university__s4idKzX",
+    "task_id": {
+        "org": "terminal-bench",
+        "name": "sparql-university",
+        "ref": "sha256:02aeca67b6c5b0d2d72c91ab471beb51ded6f42f0dc3dec580e20d489f09a867"
+    },
+    "source": "frontier-harness-eval/frontier-harness-eval-lite",
+    "task_checksum": "9c12586c19816f24b248cb8843f317cfef98804c8a6f4fe3717133db79ffca25",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "terminal-bench/sparql-university",
+            "ref": "sha256:02aeca67b6c5b0d2d72c91ab471beb51ded6f42f0dc3dec580e20d489f09a867",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "frontier-harness-eval/frontier-harness-eval-lite"
+        },
+        "trial_name": "sparql-university__s4idKzX",
+        "trials_dir": "jobs/cc-opus-1",
+        "install_only": false,
+        "atif_versions": null,
+        "atif_allow_major_conversion": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "control_agent:Control",
+            "import_path": null,
+            "model_name": "claude-opus-5-6",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "2.1.354",
+                "max_budget_usd": 3,
+                "prompt_template_path": "scripts/arena_rules.md.j2",
+                "reasoning_effort": "high"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "39d08716-de73-4c6a-bd4a-54edcccd1aaf",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "claude-code",
+        "version": "2.1.354",
+        "model_info": {
+            "name": "claude-opus-5-6",
+            "provider": "anthropic"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 94293,
+        "n_cache_tokens": 81135,
+        "n_output_tokens": 2833,
+        "cost_usd": 0.13866900000000001,
+        "model_usage": {
+            "claude-opus-5-6": {
+                "n_input_tokens": 94293,
+                "n_cache_tokens": 81135,
+                "n_output_tokens": 2833,
+                "cost_usd": 0.13866900000000001
+            }
+        },
+        "rollout_details": null,
+        "metadata": {
+            "cost_source": "claude_code_estimate"
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-22T06:05:25.726050Z",
+    "finished_at": "2026-12-22T06:07:14.525174Z",
+    "environment_setup": {
+        "started_at": "2026-12-22T06:05:25.730779Z",
+        "finished_at": "2026-12-22T06:05:26.855861Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-22T06:05:26.855890Z",
+        "finished_at": "2026-12-22T06:06:30.302766Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-22T06:06:30.303094Z",
+        "finished_at": "2026-12-22T06:06:59.812308Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-22T06:07:00.058998Z",
+        "finished_at": "2026-12-22T06:07:03.298403Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

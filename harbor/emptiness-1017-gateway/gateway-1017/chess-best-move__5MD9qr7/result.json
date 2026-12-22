@@ -1,0 +1,144 @@
+{
+    "schema_version": 1,
+    "id": "bd297100-6628-412e-9a10-23553edb764b",
+    "task_name": "terminal-bench/chess-best-move",
+    "trial_name": "chess-best-move__5MD9qr7",
+    "trial_uri": "file://~/gateway/jobs/gateway-1017/chess-best-move__5MD9qr7",
+    "task_id": {
+        "org": "terminal-bench",
+        "name": "chess-best-move",
+        "ref": "sha256:9ab8e4b3674282e751edafbd9b5bd551fef995fd6601585a2cdb04fd70c520da"
+    },
+    "source": "frontier-harness-eval/frontier-harness-eval-lite",
+    "task_checksum": "aeda768947080f7e68599cb77d4311f1c550fd394994b6582fd223c1a863578e",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "terminal-bench/chess-best-move",
+            "ref": "sha256:9ab8e4b3674282e751edafbd9b5bd551fef995fd6601585a2cdb04fd70c520da",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "frontier-harness-eval/frontier-harness-eval-lite"
+        },
+        "trial_name": "chess-best-move__5MD9qr7",
+        "trials_dir": "jobs/gateway-1017",
+        "install_only": false,
+        "atif_versions": null,
+        "atif_allow_major_conversion": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harbor_agent:Emptiness",
+            "import_path": null,
+            "model_name": "deepseek/deepseek-v4.1-flash-1017",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "prompt_template_path": "scripts/arena_rules.md.j2",
+                "reasoning_effort": "max"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "079e20d3-e396-42f0-9a00-10f7fb593f13",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "emptiness",
+        "version": "0.1.0+dca47e3",
+        "model_info": {
+            "name": "deepseek-v4.1-flash-1017",
+            "provider": "deepseek"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 487825,
+        "n_cache_tokens": 407168,
+        "n_output_tokens": 56390,
+        "cost_usd": 0.09471527599999999,
+        "model_usage": {
+            "deepseek/deepseek-v4.1-flash-1017": {
+                "n_input_tokens": 487825,
+                "n_cache_tokens": 407168,
+                "n_output_tokens": 56390,
+                "cost_usd": 0.094715276
+            }
+        },
+        "rollout_details": null,
+        "metadata": {
+            "rounds": 22
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-20T16:21:06.903987Z",
+    "finished_at": "2026-12-20T16:26:28.559657Z",
+    "environment_setup": {
+        "started_at": "2026-12-20T16:21:06.906892Z",
+        "finished_at": "2026-12-20T16:21:07.887490Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-20T16:21:07.887518Z",
+        "finished_at": "2026-12-20T16:21:08.189400Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-20T16:21:08.189483Z",
+        "finished_at": "2026-12-20T16:26:05.076554Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-20T16:26:05.320690Z",
+        "finished_at": "2026-12-20T16:26:17.697458Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

@@ -1,0 +1,145 @@
+{
+    "schema_version": 1,
+    "id": "e3414644-8ae9-46fe-b436-27d9d199efc2",
+    "task_name": "terminal-bench/sparql-university",
+    "trial_name": "sparql-university__hTJwmSE",
+    "trial_uri": "file://~/pair/jobs-opus/opus-5-6/sparql-university__hTJwmSE",
+    "task_id": {
+        "org": "terminal-bench",
+        "name": "sparql-university",
+        "ref": "sha256:02aeca67b6c5b0d2d72c91ab471beb51ded6f42f0dc3dec580e20d489f09a867"
+    },
+    "source": "frontier-harness-eval/frontier-harness-eval-lite",
+    "task_checksum": "9c12586c19816f24b248cb8843f317cfef98804c8a6f4fe3717133db79ffca25",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "terminal-bench/sparql-university",
+            "ref": "sha256:02aeca67b6c5b0d2d72c91ab471beb51ded6f42f0dc3dec580e20d489f09a867",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "frontier-harness-eval/frontier-harness-eval-lite"
+        },
+        "trial_name": "sparql-university__hTJwmSE",
+        "trials_dir": "jobs-opus/opus-5-6",
+        "install_only": false,
+        "atif_versions": null,
+        "atif_allow_major_conversion": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harbor_agent:Emptiness",
+            "import_path": null,
+            "model_name": "claude-opus-5-6",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "budget": 3,
+                "prompt_template_path": "scripts/arena_rules.md.j2",
+                "reasoning_effort": "high"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "f7b6453d-12f3-4024-be77-f63296d08380",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "emptiness",
+        "version": "0.1.0+9f8186f",
+        "model_info": {
+            "name": "claude-opus-5-6",
+            "provider": "anthropic"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 34037,
+        "n_cache_tokens": 21869,
+        "n_output_tokens": 3326,
+        "cost_usd": 0.1317258,
+        "model_usage": {
+            "claude-opus-5-6": {
+                "n_input_tokens": 34037,
+                "n_cache_tokens": 21869,
+                "n_output_tokens": 3326,
+                "cost_usd": 0.1317258
+            }
+        },
+        "rollout_details": null,
+        "metadata": {
+            "rounds": 4
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-21T22:51:44.516528Z",
+    "finished_at": "2026-12-21T22:52:39.441289Z",
+    "environment_setup": {
+        "started_at": "2026-12-21T22:51:44.519638Z",
+        "finished_at": "2026-12-21T22:51:45.433747Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-21T22:51:45.433776Z",
+        "finished_at": "2026-12-21T22:51:45.765352Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-21T22:51:45.765436Z",
+        "finished_at": "2026-12-21T22:52:22.653868Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-21T22:52:22.847861Z",
+        "finished_at": "2026-12-21T22:52:28.857892Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

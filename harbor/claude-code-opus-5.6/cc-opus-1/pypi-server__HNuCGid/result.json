@@ -1,0 +1,146 @@
+{
+    "schema_version": 1,
+    "id": "b810ef6f-32af-4fd1-96da-675c7370e46f",
+    "task_name": "terminal-bench/pypi-server",
+    "trial_name": "pypi-server__HNuCGid",
+    "trial_uri": "file://~/control/jobs/cc-opus-1/pypi-server__HNuCGid",
+    "task_id": {
+        "org": "terminal-bench",
+        "name": "pypi-server",
+        "ref": "sha256:1a1e0542f58e2d3362fec17a9bbb98667717d9a4a3e9a4c8413d3150a4fa0ff1"
+    },
+    "source": "frontier-harness-eval/frontier-harness-eval-lite",
+    "task_checksum": "9eb21236249d5b42ee64c7229bb1e5a3b3c0be7ed5ee9801bdd0d16ca575941a",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "terminal-bench/pypi-server",
+            "ref": "sha256:1a1e0542f58e2d3362fec17a9bbb98667717d9a4a3e9a4c8413d3150a4fa0ff1",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "frontier-harness-eval/frontier-harness-eval-lite"
+        },
+        "trial_name": "pypi-server__HNuCGid",
+        "trials_dir": "jobs/cc-opus-1",
+        "install_only": false,
+        "atif_versions": null,
+        "atif_allow_major_conversion": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "control_agent:Control",
+            "import_path": null,
+            "model_name": "claude-opus-5-6",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "2.1.354",
+                "max_budget_usd": 3,
+                "prompt_template_path": "scripts/arena_rules.md.j2",
+                "reasoning_effort": "high"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "39d08716-de73-4c6a-bd4a-54edcccd1aaf",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "claude-code",
+        "version": "2.1.354",
+        "model_info": {
+            "name": "claude-opus-5-6",
+            "provider": "anthropic"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 76618,
+        "n_cache_tokens": 69494,
+        "n_output_tokens": 2292,
+        "cost_usd": 0.0953508,
+        "model_usage": {
+            "claude-opus-5-6": {
+                "n_input_tokens": 76618,
+                "n_cache_tokens": 69494,
+                "n_output_tokens": 2292,
+                "cost_usd": 0.0953508
+            }
+        },
+        "rollout_details": null,
+        "metadata": {
+            "cost_source": "claude_code_estimate"
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-22T05:39:10.664211Z",
+    "finished_at": "2026-12-22T05:41:15.653597Z",
+    "environment_setup": {
+        "started_at": "2026-12-22T05:39:10.707440Z",
+        "finished_at": "2026-12-22T05:39:11.642937Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-22T05:39:11.643002Z",
+        "finished_at": "2026-12-22T05:40:24.600294Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-22T05:40:24.600633Z",
+        "finished_at": "2026-12-22T05:40:58.786692Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-22T05:40:59.188212Z",
+        "finished_at": "2026-12-22T05:41:04.361824Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}
