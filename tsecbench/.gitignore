@@ -1,0 +1,8 @@
+dist/
+.build/
+.docker/
+__pycache__/
+*.pyc
+.env
+bin/emptiness-x86_64
+bin/emptiness-aarch64

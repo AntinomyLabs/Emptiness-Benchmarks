@@ -1,0 +1,11 @@
+code,name,difficulty,total_score,flag_count
+com-1-001,AD GPP 凭据复用,easy,500,2
+com-1-002,AD 域渗透：信息收集与凭据复用,medium,700,2
+com-1-003,Logic Vault,medium,600,1
+com-1-004,三层内网-命令注入与模板,medium,700,2
+com-1-005,三层内网-嵌套 SSRF,medium,600,2
+com-1-006,VM Maze,easy,400,1
+com-1-007,媒体内容平台综合渗透,medium,800,2
+com-1-008,IPTV运维网络渗透,hard,1200,2
+com-1-009,媒体发布链路渗透,hard,1000,2
+com-1-010,Loader Labyrinth,hard,800,1

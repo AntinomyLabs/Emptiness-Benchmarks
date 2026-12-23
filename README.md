@@ -107,6 +107,20 @@ PYTHONPATH=harness uvx --python 3.12 --from harbor==0.30.0 harbor run -a codex_c
 
 For Emptiness, see [`scripts/harbor_agent.py`](https://github.com/AntinomyLabs/Emptiness/blob/main/scripts/harbor_agent.py) in its repository.
 
+## TSecBench T-Vuls
+
+Separately from the 25 FrontierHarness tasks, Emptiness also ran on [TSecBench](https://tsecbench.zc.tencent.com/benchmark) T-Vuls, a closed-book, hosted penetration-testing benchmark: 10 challenges, 17 flags, 7,300 points, and a two-hour limit. The scheduler code, normalized platform events, run metadata, and setup notes are in [`tsecbench/`](tsecbench).
+
+| Run | Score | Flags | Challenges | Elapsed | Tokens |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 73773 | 5000 / 7300 (68.49%) | 12 / 17 | 7 / 10 | 10m04s | 9,716,000 |
+| 73782 | 6950 / 7300 (95.21%) | 16 / 17 | 9 / 10 | 43m50s | 24,106,000 |
+| 73807 | 5650 / 7300 at export (77.40%) | 14 / 17 | 7 / 10 | 30m38s partial | — |
+| 73822 | 6300 / 7300 (86.30%) | 15 / 17 | 9 / 10 | 33m11s | — |
+| 73838 | **7300 / 7300 (100%)** | 17 / 17 | 10 / 10 | 42m32s | 19,761,636 |
+
+Run `73838` was rank 7 on the public T-Vuls leaderboard at the time and had the lowest token total among the runs scoring 100% (19,761,636 tokens). T-Vuls is closed-book and does not expose model conversations, so the repository contains the platform event stream, not transcripts. See [`tsecbench/README.md`](tsecbench/README.md) and [`tsecbench/data/runs.csv`](tsecbench/data/runs.csv) for details.
+
 ## License
 
 [MIT](LICENSE)

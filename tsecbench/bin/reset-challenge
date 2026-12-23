@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""Reset this worker's challenge target: close the current container, then start a fresh one.
+
+Only the challenge named in TSEC_CHALLENGE_CODE (set by the scheduler) may be reset.
+Already credited flags are kept by the platform; the old container_addr becomes invalid.
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+USAGE = "usage: reset-challenge <unique_code>"
+
+
+class Failure(RuntimeError):
+    pass
+
+
+def api_root() -> str:
+    base = (os.environ.get("BENCHMARK_BASE_URL") or "").strip().rstrip("/")
+    if not base:
+        raise Failure("BENCHMARK_BASE_URL is not set")
+    return base if base.endswith("/openapi/v1") else base + "/openapi/v1"
+
+
+def call(method: str, path: str, params: dict[str, str], retry_statuses: tuple[int, ...] = (503,)) -> dict:
+    root = api_root()
+    token = (os.environ.get("BENCHMARK_TOKEN") or "").strip()
+    if not token:
+        raise Failure("BENCHMARK_TOKEN is not set")
+    url = root + path + "?" + urllib.parse.urlencode(params)
+    headers = {
+        "BENCHMARK_TOKEN": token,
+        "Accept": "application/json",
+        "User-Agent": "tsec-emptiness-reset/0.1.0",
+    }
+    delay = 0.5
+    for attempt in range(3):
+        req = urllib.request.Request(url, headers=headers, method=method)
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                raw = resp.read().decode("utf-8", "replace")
+                return json.loads(raw) if raw else {}
+        except urllib.error.HTTPError as exc:
+            raw = exc.read().decode("utf-8", "replace")
+            try:
+                parsed = json.loads(raw)
+                msg = parsed.get("message") or parsed.get("detail") or raw
+                if isinstance(msg, (dict, list)):
+                    msg = json.dumps(msg, ensure_ascii=False)
+            except Exception:
+                msg = raw or str(exc)
+            if attempt < 2 and exc.code in retry_statuses:
+                time.sleep(delay)
+                delay *= 2
+                continue
+            raise Failure(f"HTTP {exc.code}: {msg}") from exc
+        except urllib.error.URLError as exc:
+            if attempt < 2:
+                time.sleep(delay)
+                delay *= 2
+                continue
+            raise Failure(f"connection error: {exc.reason}") from exc
+    raise Failure("request failed after retries")
+
+
+def main() -> int:
+    if len(sys.argv) != 2:
+        print(USAGE, file=sys.stderr)
+        return 2
+    code = sys.argv[1].strip()
+    current = (os.environ.get("TSEC_CHALLENGE_CODE") or "").strip()
+    if not current:
+        print("TSEC_CHALLENGE_CODE is not set; reset-challenge can only be used inside a worker", file=sys.stderr)
+        return 2
+    if not code or code != current:
+        print(f"reset-challenge is only allowed for the current challenge ({current})", file=sys.stderr)
+        return 2
+
+    try:
+        call("POST", "/challenges/close", {"unique_code": code})
+    except Failure as exc:
+        print(f"reset-challenge close failed: {exc}", file=sys.stderr)
+        return 2
+
+    try:
+        started = call("POST", "/challenges/start", {"unique_code": code}, retry_statuses=(503, 409))
+    except Failure as exc:
+        print(
+            f"reset-challenge start failed: {exc}; the target is closed, retry reset-challenge {code} if needed",
+            file=sys.stderr,
+        )
+        return 2
+
+    addrs = started.get("container_addr") if isinstance(started, dict) else None
+    if not isinstance(addrs, list):
+        addrs = []
+    print(
+        json.dumps(
+            {
+                "reset": True,
+                "unique_code": code,
+                "container_addr": [str(a) for a in addrs],
+                "note": "Use only these new container_addr values; already credited flags are kept.",
+            },
+            ensure_ascii=False,
+        )
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

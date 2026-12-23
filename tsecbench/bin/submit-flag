@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""Small helper the Emptiness bash tool can call: submit-flag <unique_code> <flag>."""
+from __future__ import annotations
+
+import json
+import os
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+
+USAGE = "usage: submit-flag <unique_code> <flag>"
+
+
+def api_root() -> str:
+    base = (os.environ.get("BENCHMARK_BASE_URL") or "").strip().rstrip("/")
+    if not base:
+        raise SystemExit("BENCHMARK_BASE_URL is not set")
+    return base if base.endswith("/openapi/v1") else base + "/openapi/v1"
+
+
+def main() -> int:
+    if len(sys.argv) != 3:
+        print(USAGE, file=sys.stderr)
+        return 2
+    code, flag = sys.argv[1], sys.argv[2]
+    token = (os.environ.get("BENCHMARK_TOKEN") or "").strip()
+    if not token:
+        print("BENCHMARK_TOKEN is not set", file=sys.stderr)
+        return 2
+    body = json.dumps({"unique_code": code, "flag": flag}).encode("utf-8")
+    req = urllib.request.Request(
+        api_root() + "/challenges/submit",
+        data=body,
+        headers={
+            "BENCHMARK_TOKEN": token,
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            print(resp.read().decode("utf-8", "replace"))
+            return 0
+    except urllib.error.HTTPError as exc:
+        raw = exc.read().decode("utf-8", "replace")
+        print(f"HTTP {exc.code}: {raw}", file=sys.stderr)
+        return 2
+    except urllib.error.URLError as exc:
+        print(f"connection error: {exc.reason}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
