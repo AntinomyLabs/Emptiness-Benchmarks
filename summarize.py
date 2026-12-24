@@ -14,21 +14,28 @@ KINDS = ("cached", "cache_write_5m", "cache_write_1h", "written")
 
 
 def cost(request):
-    """Dollars for one request. What was sent and neither came from the cache nor went into it is plain input."""
+    """Dollars for one request, each kind of token at its own price. What was sent and neither came from the cache nor
+    went into it is plain input."""
     price, count = PRICES[request["model"]], {kind: int(request[kind]) for kind in KINDS}
     plain = int(request["sent"]) - sum(count[kind] for kind in KINDS[:3])
-    return (plain * price["input"] + sum(count[kind] * price[kind] for kind in KINDS)) / 1e6
+    into = sum(count[kind] * price[kind] for kind in KINDS[1:3])
+    return {"$plain": plain * price["input"] / 1e6, "$cached": count["cached"] * price["cached"] / 1e6,
+            "$into_cache": into / 1e6, "$written": count["written"] * price["written"] / 1e6}
 
 
 def load():
-    paid = defaultdict(float)
+    paid = defaultdict(lambda: defaultdict(float))
     for request in read("requests"):
-        paid[request["run"], request["trial"]] += cost(request)
+        for kind, dollars in cost(request).items():
+            paid[request["run"], request["trial"]][kind] += dollars
     runs = defaultdict(list)
     for row in read("trials"):
-        numbers = {key: float(row[key]) for key in ("requests", "sent", "cached", "written", "minutes_agent", "minutes_total")}
-        numbers |= {"task": row["task"], "passed": int(row["passed"]), "declined": row["declined"] == "1"}
-        runs[row["run"]].append(numbers | {"cost": paid[row["run"], row["trial"]]})
+        numbers = {key: int(row[key]) for key in ("requests", "sent", "cached", "written", "passed")}
+        numbers["into_cache"] = int(row["cache_write_5m"]) + int(row["cache_write_1h"])
+        numbers["plain"] = numbers["sent"] - numbers["cached"] - numbers["into_cache"]
+        dollars = paid[row["run"], row["trial"]]
+        numbers |= {"task": row["task"], "declined": row["declined"] == "1", "cost": sum(dollars.values())} | dollars
+        runs[row["run"]].append(numbers)
     return runs
 
 
@@ -36,14 +43,28 @@ def mean(rows, key):
     return sum(row[key] for row in rows) / len(rows)
 
 
+def every_time(rows):
+    """The tasks passed on every try, of all tasks. With one try at each task it says nothing new."""
+    tasks = defaultdict(list)
+    for row in rows:
+        tasks[row["task"]].append(row["passed"])
+    return f"{sum(map(all, tasks.values()))} of {len(tasks)}" if len(rows) > len(tasks) else "–"
+
+
 def table(runs):
-    print("| Run | Passed | Requests | Tokens sent | From the cache | Tokens written | Cost | Minutes, agent | Minutes, whole trial |")
-    print("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
-    for run in (row["run"] for row in RUNS):
-        rows = [row for row in runs[run] if not row["declined"]]
-        print(f"| `{run}` | {sum(row['passed'] for row in rows)} of {len(rows)} | {mean(rows, 'requests'):.1f} | {mean(rows, 'sent'):,.0f}"
-              f" | {mean(rows, 'cached') / mean(rows, 'sent'):.0%} | {mean(rows, 'written'):,.0f} | ${mean(rows, 'cost'):.4f}"
-              f" | {mean(rows, 'minutes_agent'):.1f} | {mean(rows, 'minutes_total'):.1f} |")
+    counted = {row["run"]: [row for row in runs[row["run"]] if not row["declined"]] for row in RUNS}
+    print("| Run | Passed | Tasks passed on every try | Requests | Tokens sent | From the cache | Into the cache | Not cached | Tokens written | Cost |")
+    print("| --- |" + " ---: |" * 9)
+    for run, rows in counted.items():
+        into = f"{mean(rows, 'into_cache'):,.0f}" if mean(rows, "into_cache") else "–"
+        print(f"| `{run}` | {sum(row['passed'] for row in rows)} of {len(rows)} | {every_time(rows)} | {mean(rows, 'requests'):.1f}"
+              f" | {mean(rows, 'sent'):,.0f} | {mean(rows, 'cached'):,.0f} | {into} | {mean(rows, 'plain'):,.0f}"
+              f" | {mean(rows, 'written'):,.0f} | ${mean(rows, 'cost'):.4f} |")
+    print("\n| Run | From the cache | Into the cache | Not cached | Written | Cost |")
+    print("| --- |" + " ---: |" * 5)
+    for run, rows in counted.items():
+        parts = (mean(rows, kind) for kind in ("$cached", "$into_cache", "$plain", "$written", "cost"))
+        print(f"| `{run}` | " + " | ".join(f"${part:.4f}" if part else "–" for part in parts) + " |")
 
 
 def compare(name, harness, theirs, ours):
@@ -58,7 +79,7 @@ def compare(name, harness, theirs, ours):
     names = sorted(sides[0])
     assert names == sorted(sides[1])
     print(f"\n{name}, Emptiness to {harness} on {len(names)} tasks:")
-    for key in ("sent", "cost", "written", "minutes_agent"):
+    for key in ("sent", "cached", "written", "requests", "cost"):
         a, b = ({task: mean(side[task], key) for task in names} for side in sides)
         draw = random.Random(1)
         drawn = sorted(sum(b[t] for t in again) / sum(a[t] for t in again) for again in (draw.choices(names, k=len(names)) for _ in range(20_000)))

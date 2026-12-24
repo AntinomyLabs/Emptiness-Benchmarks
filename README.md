@@ -8,25 +8,38 @@ The tasks are not ours. They are the 25 command-line tasks of the [FrontierHarne
 
 Averages for one try at a task:
 
-| Run | Passed | Requests | Tokens sent | From the cache | Tokens written | Cost | Minutes, agent | Minutes, whole trial |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `emptiness-opus-5.6` | 22 of 23 | 4.5 | 38,818 | 71% | 3,808 | $0.1375 | 1.5 | 1.9 |
-| `claude-code-opus-5.6` | 20 of 23 | 4.4 | 109,585 | 88% | 3,407 | $0.1533 | 1.7 | 3.0 |
-| `emptiness-1214-gateway` | 93 of 100 | 14.9 | 433,202 | 82% | 20,387 | $0.0249 | 4.6 | 5.1 |
-| `claude-code-1214-gateway` | 88 of 100 | 16.4 | 622,342 | 83% | 19,198 | $0.0285 | 3.1 | 4.2 |
-| `codex-1214-gateway` | 90 of 100 | 28.8 | 2,168,845 | 95% | 40,844 | $0.0467 | 6.5 | 9.1 |
-| `emptiness-1214-direct` | 92 of 100 | 15.5 | 495,166 | 97% | 21,450 | $0.0165 | 4.2 | 5.0 |
-| `emptiness-1017-gateway` | 88 of 100 | 28.0 | 1,359,290 | 93% | 40,275 | $0.0841 | 6.9 | 7.4 |
-| `emptiness-1017-gateway-2` | 87 of 100 | 26.3 | 1,210,883 | 93% | 38,330 | $0.0787 | 6.9 | 7.4 |
+| Run | Passed | Tasks passed on every try | Requests | Tokens sent | From the cache | Into the cache | Not cached | Tokens written | Cost |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `emptiness-opus-5.6` | 22 of 23 | – | 4.5 | 38,818 | 27,660 | 11,150 | 9 | 3,808 | $0.1375 |
+| `claude-code-opus-5.6` | 20 of 23 | – | 4.4 | 109,585 | 96,412 | 13,165 | 9 | 3,407 | $0.1533 |
+| `emptiness-1214-gateway` | 93 of 100 | 21 of 25 | 14.9 | 433,202 | 355,726 | – | 77,475 | 20,387 | $0.0249 |
+| `claude-code-1214-gateway` | 88 of 100 | 19 of 25 | 16.4 | 622,342 | 519,652 | – | 102,690 | 19,198 | $0.0285 |
+| `codex-1214-gateway` | 90 of 100 | 19 of 25 | 28.8 | 2,168,845 | 2,062,049 | – | 106,796 | 40,844 | $0.0467 |
+| `emptiness-1214-direct` | 92 of 100 | 20 of 25 | 15.5 | 495,166 | 480,471 | – | 14,695 | 21,450 | $0.0165 |
+| `emptiness-1017-gateway` | 88 of 100 | 19 of 25 | 28.0 | 1,359,290 | 1,269,786 | – | 89,505 | 40,275 | $0.0841 |
+| `emptiness-1017-gateway-2` | 87 of 100 | 15 of 25 | 26.3 | 1,210,883 | 1,128,244 | – | 82,639 | 38,330 | $0.0787 |
 
-1017 and 1214 are versions of DeepSeek V4.1 Flash.
+1017 and 1214 are versions of DeepSeek V4.1 Flash. *From the cache*, *into the cache* and *not cached* add up to *tokens sent*. DeepSeek has no price for putting tokens into the cache, so they are not counted there. *Tokens written* include the thoughts of the model.
+
+Each kind of token has its own price, and the cost is the sum of the four:
+
+| Run | From the cache | Into the cache | Not cached | Written | Cost |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `emptiness-opus-5.6` | $0.0055 | $0.0557 | $0.0000 | $0.0762 | $0.1375 |
+| `claude-code-opus-5.6` | $0.0193 | $0.0658 | $0.0000 | $0.0681 | $0.1533 |
+| `emptiness-1214-gateway` | $0.0011 | – | $0.0116 | $0.0122 | $0.0249 |
+| `claude-code-1214-gateway` | $0.0016 | – | $0.0154 | $0.0115 | $0.0285 |
+| `codex-1214-gateway` | $0.0062 | – | $0.0160 | $0.0245 | $0.0467 |
+| `emptiness-1214-direct` | $0.0014 | – | $0.0022 | $0.0129 | $0.0165 |
+| `emptiness-1017-gateway` | $0.0089 | – | $0.0269 | $0.0483 | $0.0841 |
+| `emptiness-1017-gateway-2` | $0.0079 | – | $0.0248 | $0.0460 | $0.0787 |
 
 What the comparisons show, and what they do not:
 
 - **Tokens sent:** Emptiness sent 65% fewer than Claude Code with Claude Opus 5.6, and fewer on each of the 23 tasks. With DeepSeek it sent 30% fewer than Claude Code, and 80% fewer than Codex.
-- **Tasks passed:** Emptiness passed the most with both models, but the gaps are small enough to be chance.
+- **Tasks passed:** Emptiness passed the most with both models, and with DeepSeek the most tasks on every try, but the gaps are small enough to be chance.
+- **Tokens written:** half as many as Codex. 6% and 12% more than Claude Code, which could be chance.
 - **Cost:** 47% lower than Codex, which is more than chance. 10% and 13% lower than Claude Code, which could be chance.
-- **Time:** Claude Code finished most tasks sooner than Emptiness, with either model. Codex took longer than Emptiness on average, because of a few long tasks. On 15 of the 25 it was the faster of the two.
 
 We ran Codex with DeepSeek only.
 
@@ -70,7 +83,9 @@ We changed two things in them: our home folder is written `~`, and in five error
 - **Declined tasks.** Anthropic's safety classifiers declined two tasks for Claude Opus 5.6: `vulnerable-secret` and `dna-insert`. Emptiness then handed them to older Claude models, which passed one of the two. They are marked `declined` in `trials.csv` and left out of the results. With them it is 23 of 25. Claude Code was not given these two.
 - **Two runs with 1017.** The report uses the first. We had settled before it began that it would count. In the second, five tries ended at once on an error that a bug in Emptiness caused.
 - **Emptiness changed between the runs.** Above all, up to version `b5ab380` it ran only the last command when the model asked for several at once.
-- **The runs were made at different times,** and the speed of the servers varied, so compare minutes with care. `emptiness-1214-direct` ran in Docker on a Mac, three tasks at a time, the others on a Linux machine in the cloud with 4 processors and 8 GB of memory, two at a time.
+- **Time is recorded, but not among the results.** The runs were made at different times, and the speed of the servers varied: during `emptiness-1214-gateway` the gateway wrote 66 tokens a second in one hour and 237 in another. For what it is worth, Claude Code finished 21 of the 25 tasks sooner than Emptiness with DeepSeek and 17 of the 23 with Claude Opus 5.6, and Codex 15 of the 25. The minutes of every try are in `trials.csv`.
+- **The cache depends on the route.** Straight from DeepSeek 97% of what Emptiness sent came from the cache, through the gateway 82%. So compare cached tokens and costs only between runs that went the same way.
+- **The machines:** `emptiness-1214-direct` ran in Docker on a Mac, three tasks at a time, the others on a Linux machine in the cloud with 4 processors and 8 GB of memory, two at a time.
 - **One run was paused.** `emptiness-1214-gateway` was stopped once and went on later. Tries that had no grade yet began again.
 - **Another was interrupted.** The company that runs the machine paused it during `codex-1214-gateway`, to move it. One try was unfinished then, `tune-mjcf__PjNZkCc`, with about 12 seconds of its 15 minutes left. By a rule set before we saw any result, it was made again from the beginning, and passed. Counted as failed, Codex would have 89 of 100. The records of the first attempt are in [`harbor/codex-1214-gateway-interrupted`](harbor/codex-1214-gateway-interrupted) and count nowhere.
 - **Codex at the effort `max`.** The gateway's list of models ends at `xhigh` for this one, and Codex lowers `max` to that without a word. We gave it the same list with `max` added, so that all three harnesses asked for the same.
