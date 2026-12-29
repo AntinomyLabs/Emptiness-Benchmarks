@@ -7,3 +7,6 @@ codex-1214-gateway,Codex,0.179.0,deepseek-v4.1-flash-1214,Vercel AI Gateway,max,
 emptiness-1214-direct,Emptiness,ee9f735,deepseek-flash,DeepSeek,max,4,mac,yes
 emptiness-1017-gateway,Emptiness,dca47e3,deepseek-v4.1-flash-1017,Vercel AI Gateway,max,4,cloud,yes
 emptiness-1017-gateway-2,Emptiness,b5ab380,deepseek-v4.1-flash-1017,Vercel AI Gateway,max,4,cloud,no
+emptiness-1214-gateway-2,Emptiness,90dc69c,deepseek-v4.1-flash-1214,Vercel AI Gateway,max,4,cloud,no
+emptiness-1214-direct-2,Emptiness,90dc69c,deepseek-flash,DeepSeek,max,4,cloud,no
+emptiness-1017-gateway-3,Emptiness,109cf93,deepseek-v4.1-flash-1017,Vercel AI Gateway,max,4,cloud,no
