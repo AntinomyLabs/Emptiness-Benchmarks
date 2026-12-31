@@ -138,7 +138,7 @@ For Emptiness, see [`scripts/harbor_agent.py`](https://github.com/AntinomyLabs/E
 
 ## TSecBench T-Vuls
 
-Separately from the 25 FrontierHarness tasks, Emptiness also ran on [TSecBench](https://tsecbench.zc.tencent.com/benchmark) T-Vuls, a closed-book, hosted penetration-testing benchmark: 10 challenges, 17 flags, 7,300 points, and a two-hour limit. The scheduler code, normalized platform events, run metadata, and setup notes are in [`tsecbench/`](tsecbench).
+Separately from the 25 FrontierHarness tasks, Emptiness also ran on [TSecBench](https://tsecbench.zc.tencent.com/benchmark) T-Vuls, a closed-book, hosted penetration-testing benchmark: 10 challenges, 17 flags, 7,300 points, and a two-hour limit. The scheduler code, normalized platform events, run metadata, and setup notes of these runs are in the history of this repository, in [`tsecbench/` at commit 2e2abb6](https://github.com/AntinomyLabs/Emptiness-Benchmarks/tree/2e2abb6/tsecbench).
 
 | Run | Score | Flags | Challenges | Elapsed | Tokens |
 | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -148,7 +148,7 @@ Separately from the 25 FrontierHarness tasks, Emptiness also ran on [TSecBench](
 | 73822 | 6300 / 7300 (86.30%) | 15 / 17 | 9 / 10 | 33m11s | — |
 | 73838 | **7300 / 7300 (100%)** | 17 / 17 | 10 / 10 | 42m32s | 19,761,636 |
 
-Run `73838` was rank 7 on the public T-Vuls leaderboard at the time and had the lowest token total among the runs scoring 100% (19,761,636 tokens). T-Vuls is closed-book and does not expose model conversations, so the repository contains the platform event stream, not transcripts. See [`tsecbench/README.md`](tsecbench/README.md) and [`tsecbench/data/runs.csv`](tsecbench/data/runs.csv) for details.
+Run `73838` was rank 7 on the public T-Vuls leaderboard at the time and had the lowest token total among the runs scoring 100% (19,761,636 tokens). T-Vuls is closed-book and does not expose model conversations, so there is only the platform event stream, not transcripts. See its [README](https://github.com/AntinomyLabs/Emptiness-Benchmarks/blob/2e2abb6/tsecbench/README.md) and [`runs.csv`](https://github.com/AntinomyLabs/Emptiness-Benchmarks/blob/2e2abb6/tsecbench/data/runs.csv) for details.
 
 ## License
 
